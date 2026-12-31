@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = ["demos/*"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+# Every demo takes its versions from this list, so they upgrade together.
+[workspace.dependencies]
+env_logger = "0.11.13"
+pollster = "1.0.3"
+# wgpu 31 exists, but egui-wgpu 0.38 (for the debug panels later) needs wgpu 30 and winit 0.30.
+wgpu = "30.0.2"
+winit = "0.30.13"
